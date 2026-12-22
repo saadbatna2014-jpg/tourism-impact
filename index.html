@@ -1,0 +1,2558 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>الأثر الاقتصادي لقطاع السفر والسياحة | ملف تحليلي تفاعلي</title>
+  <meta name="description" content="ملف تفاعلي يحلل الأثر الاقتصادي لقطاع السفر والسياحة، ودوره في الناتج المحلي وفرص التوظيف والتنمية المستدامة.">
+  <meta name="application-name" content="الأثر الاقتصادي للسفر والسياحة">
+  <meta property="og:title" content="الأثر الاقتصادي لقطاع السفر والسياحة">
+  <meta property="og:description" content="ملف تحليلي تفاعلي حول مساهمة قطاع السفر والسياحة في الاقتصاد والوظائف والتنمية.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Sans+Arabic:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper (Briefing) */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+      --tag-bg: #f5e6c4;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --outline-button: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #2b6e52;
+      --warning: #785008;
+      --focus: #1f4e5f;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts (Arabic-first pairing with Briefing editorial faces) */
+      --font-headline: 'Amiri', 'Source Serif 4', serif;
+      --font-body: 'Noto Sans Arabic', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Noto Sans Arabic', 'Geist Mono', monospace;
+      --font-mono-num: 'Geist Mono', 'Noto Sans Arabic', monospace;
+
+      /* Type Scale (Narrative) */
+      --display-size: clamp(2.25rem, 1.4rem + 3.2vw, 3.65rem);
+      --headline-size: clamp(1.65rem, 1.2rem + 1.8vw, 2.35rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.5vw, 1.4rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+      --badge-radius: 2px;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --heading-tracking: 0;
+      --label-tracking: 0;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+    }
+    body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Dossier Header & Author Accreditation */
+    .site-header {
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-lg);
+      margin-bottom: var(--space-md);
+    }
+
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .dossier-bar-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+
+    .author-banner {
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-inline-start: 4px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+
+    .author-banner-content {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+
+    .author-icon-box {
+      background: var(--secondary);
+      color: var(--on-primary);
+      width: 44px;
+      height: 44px;
+      border-radius: var(--rounded);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .author-kicker {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+      margin: 0 0 var(--space-xs) 0;
+    }
+
+    .author-signature {
+      font-family: var(--font-headline);
+      font-size: clamp(1.05rem, 1rem + 0.35vw, 1.25rem);
+      font-weight: 700;
+      color: var(--on-surface);
+      margin: 0;
+      line-height: 1.45;
+    }
+
+    /* Section Nav */
+    .dossier-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 600;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+
+    .nav-link:hover {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+
+    .nav-link.active-nav {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Typography */
+    h1.title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      line-height: 1.18;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md) 0;
+    }
+
+    h2.section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+
+    h3.card-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+
+    .standfirst {
+      font-family: var(--font-body);
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      font-weight: 600;
+      color: var(--secondary);
+      line-height: 1.6;
+      margin: 0 0 var(--space-lg) 0;
+      max-width: 72ch;
+    }
+
+    .prose {
+      max-width: 68ch;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md) 0;
+    }
+
+    .muted-caption {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .index-num {
+      font-family: var(--font-mono-num);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-block;
+    }
+
+    /* Cards and Containers */
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.85rem, 1.4rem + 1.4vw, 2.5rem);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums tabular-nums;
+      margin: var(--space-xs) 0;
+    }
+
+    .figure-card .kpi-label {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .figure-card .kpi-delta {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--secondary);
+      margin-top: var(--space-xs);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .kpi-delta.positive { color: var(--positive); }
+    .kpi-delta.warning { color: var(--tertiary); }
+    .kpi-delta.negative { color: var(--error); }
+
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .tag-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--tag-bg);
+      color: var(--tertiary);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+
+    /* Grids */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-xl);
+    }
+
+    .asymmetric-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .asymmetric-grid-reverse {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .card-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .card-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Buttons & Interactive Controls */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background: var(--secondary);
+    }
+
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline-button);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+
+    .btn-toggle.active {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Charts */
+    .chart-wrapper {
+      position: relative;
+      min-height: 330px;
+      width: 100%;
+    }
+
+    .chart-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+    }
+
+    /* Multiplier Interactive Channels */
+    .channel-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .channel-btn {
+      width: 100%;
+      text-align: right;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      min-height: 44px;
+      transition: background-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .channel-btn:hover {
+      background: var(--surface-container);
+    }
+
+    .channel-btn.active {
+      background: var(--surface-container);
+      box-shadow: inset -4px 0 0 var(--secondary);
+    }
+
+    .channel-pct {
+      font-family: var(--font-mono-num);
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--secondary);
+      flex-shrink: 0;
+    }
+
+    /* Tourism 8 Types Cards */
+    .type-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      cursor: pointer;
+      text-align: right;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      min-height: 44px;
+      transition: background-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .type-card:hover {
+      background: var(--surface-container);
+    }
+
+    .type-card.active {
+      background: var(--surface-container);
+      box-shadow: inset 0 -3px 0 var(--primary-container), 0 0 0 1px var(--outline);
+    }
+
+    .type-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .type-icon {
+      color: var(--secondary);
+      display: inline-flex;
+      align-items: center;
+    }
+
+    /* Tables */
+    .data-table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+
+    table.dossier-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+    }
+
+    table.dossier-table th {
+      text-align: right;
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+      background: var(--surface-container);
+      border-bottom: var(--section-rule);
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    table.dossier-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      font-variant-numeric: tabular-nums;
+      vertical-align: top;
+    }
+
+    table.dossier-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Inputs & Calculators */
+    .calc-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .control-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .control-label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .dual-input-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 120px;
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--secondary);
+      height: 44px;
+      cursor: pointer;
+    }
+
+    input[type="number"], select {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border: 1px solid var(--outline-button);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    select {
+      padding-inline-end: var(--space-lg);
+    }
+
+    .stacked-bar {
+      display: flex;
+      height: 24px;
+      width: 100%;
+      border-radius: var(--rounded);
+      overflow: hidden;
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+    }
+
+    .bar-seg {
+      height: 100%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .seg-direct { background: var(--data-1); }
+    .seg-supply { background: var(--data-2); }
+    .seg-govcap { background: var(--data-3); }
+    .seg-induced { background: var(--data-4); }
+
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .legend-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    .calc-results-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .mini-stat {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border-inline-start: 3px solid var(--secondary);
+    }
+
+    .mini-stat .mini-val {
+      font-family: var(--font-headline);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+      margin-top: var(--space-xs);
+    }
+
+    /* Country Tabs in MENA */
+    .country-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    /* FAQ Accordion */
+    .faq-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .faq-item {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+    }
+
+    .faq-trigger {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-md) var(--space-lg);
+      background: transparent;
+      border: none;
+      text-align: right;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--on-surface);
+    }
+
+    .faq-trigger:hover {
+      background: var(--surface-container);
+    }
+
+    .faq-panel {
+      padding: 0 var(--space-lg) var(--space-md);
+      color: var(--on-surface-variant);
+      border-top: 1px solid var(--outline-variant);
+      display: none;
+    }
+
+    .faq-item.open .faq-panel {
+      display: block;
+      padding-top: var(--space-md);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 2px solid var(--outline);
+      padding-top: var(--space-xl);
+      padding-bottom: var(--space-xl);
+      margin-top: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .footer-signature-box {
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-inline-start: 4px solid var(--primary-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Reveal animation */
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Status message */
+    .inline-status {
+      font-size: 0.875rem;
+      color: var(--positive);
+      font-weight: 600;
+      min-height: 1.4em;
+    }
+
+    @media (max-width: 900px) {
+      .asymmetric-grid, .asymmetric-grid-reverse {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .dual-input-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .figure-card, .calc-panel {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-section {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- Header & Hero Masthead -->
+    <header class="site-header" id="hero">
+      <div class="dossier-bar">
+        <div class="dossier-bar-group">
+          <span class="dossier-pill">
+            <i data-lucide="compass" style="width:14px;height:14px;" aria-hidden="true"></i>
+            ملف اقتصادي تحليلي
+          </span>
+          <span class="dossier-meta">الأفق الزمني: <bdi dir="ltr">2019 – 2035</bdi> · مصادر دولية وإقليمية موثقة</span>
+        </div>
+        <span class="dossier-meta">اقتصاديات السياحة والتنمية</span>
+      </div>
+
+      <!-- Prominent Author Accreditation in Header -->
+      <div class="author-banner" role="region" aria-label="الاعتماد الأكاديمي والبحثي">
+        <div class="author-banner-content">
+          <div class="author-icon-box" aria-hidden="true">
+            <i data-lucide="graduation-cap" style="width:22px;height:22px;"></i>
+          </div>
+          <div>
+            <p class="author-kicker">الإعداد والاعتماد العلمي</p>
+            <p class="author-signature">إعداد الدكتور بوراوي ساعد، عضو مخبر البحث في اقتصاد المؤسسة والتسيير التطبيقي، فرقة الدراسات السياحية، جامعة باتنة 1</p>
+          </div>
+        </div>
+        <span class="tag-chip">مخبر البحث · جامعة باتنة 1</span>
+      </div>
+
+      <h1 class="title">الأثر الاقتصادي لقطاع السفر والسياحة: من التعافي القياسي إلى تحديات أفق 2035</h1>
+      <p class="standfirst">تقرير تفاعلي يحلل الوزن الكلي للسياحة في الاقتصاد العالمي (<bdi dir="ltr">10.9</bdi> تريليون دولار في 2024)، وآلية الأثر المضاعف للناتج المحلي الإجمالي، وأزمة عجز القوى العاملة المرتقبة، وصعود السياحة الحضرية ومنطقة الشرق الأوسط.</p>
+
+      <nav class="dossier-nav" aria-label="التنقل بين أقسام التقرير">
+        <a href="#hero" class="nav-link active-nav">الرئيسية</a>
+        <a href="#gdp-multiplier" class="nav-link">الأثر المضاعف (GDP)</a>
+        <a href="#workforce-2035" class="nav-link">التوظيف وعجز 2035</a>
+        <a href="#tourism-types" class="nav-link">أنواع السياحة الثمانية</a>
+        <a href="#urban-tourism" class="nav-link">السياحة الحضرية</a>
+        <a href="#mena-recovery" class="nav-link">تعافي الشرق الأوسط</a>
+        <a href="#calculators" class="nav-link">الحاسبات التفاعلية</a>
+        <a href="#faq" class="nav-link">الأسئلة الشائعة</a>
+      </nav>
+    </header>
+
+    <!-- Main KPI Row + Trajectory Explorer -->
+    <section aria-label="المؤشرات العالمية الرئيسية">
+      <div class="kpi-grid">
+        <div class="figure-card">
+          <p class="kpi-label">المساهمة الكلية في الناتج العالمي (2024)</p>
+          <p class="value"><bdi dir="ltr">10.9</bdi> تريليون $</p>
+          <p class="kpi-delta positive">
+            <i data-lucide="trending-up" style="width:16px;height:16px;" aria-hidden="true"></i>
+            نحو <bdi dir="ltr">10%</bdi> من الاقتصاد العالمي (توقعات 2035: <bdi dir="ltr">16.5T$</bdi>)
+          </p>
+        </div>
+
+        <div class="figure-card">
+          <p class="kpi-label">إجمالي الوظائف المدعومة عالمياً (2024)</p>
+          <p class="value"><bdi dir="ltr">357</bdi> مليون وظيفة</p>
+          <p class="kpi-delta">
+            <i data-lucide="users" style="width:16px;height:16px;" aria-hidden="true"></i>
+            أكثر من وظيفة من كل <bdi dir="ltr">10</bdi> وظائف (تصل إلى <bdi dir="ltr">461.6M</bdi> في 2035)
+          </p>
+        </div>
+
+        <div class="figure-card">
+          <p class="kpi-label">إنفاق الزوار الدوليين (2024)</p>
+          <p class="value"><bdi dir="ltr">1.9</bdi> تريليون $</p>
+          <p class="kpi-delta positive">
+            <i data-lucide="globe" style="width:16px;height:16px;" aria-hidden="true"></i>
+            نمو بنسبة <bdi dir="ltr">+11.6%</bdi> مقارنة بعام 2023
+          </p>
+        </div>
+
+        <div class="figure-card">
+          <p class="kpi-label">فجوة القوى العاملة المتوقعة (2035)</p>
+          <p class="value"><bdi dir="ltr">43.1</bdi> مليون عامل</p>
+          <p class="kpi-delta negative">
+            <i data-lucide="alert-triangle" style="width:16px;height:16px;" aria-hidden="true"></i>
+            نقص المعروض بنسبة <bdi dir="ltr">16%</bdi> رغم خلق <bdi dir="ltr">91M</bdi> وظيفة جديدة
+          </p>
+        </div>
+      </div>
+
+      <div class="figure-card">
+        <div class="chart-header">
+          <div>
+            <h2 class="card-title">المسار التاريخي والمستقبلي لقطاع السفر والسياحة (<bdi dir="ltr">2019 – 2035</bdi>)</h2>
+            <p class="muted-caption">من صدمة الجائحة (<bdi dir="ltr">-48.4%</bdi> في 2020) إلى التعافي القياسي وتوقعات العقد القادم (المصدر: WTTC و IDSC)</p>
+          </div>
+          <div class="btn-row" role="group" aria-label="تبديل مؤشر الرسم البياني">
+            <button type="button" class="btn btn-secondary btn-toggle active" id="btn-traj-gdp" onclick="setTrajectoryMode('gdp')">الناتج المحلي الإجمالي</button>
+            <button type="button" class="btn btn-secondary btn-toggle" id="btn-traj-jobs" onclick="setTrajectoryMode('jobs')">الوظائف المدعومة</button>
+          </div>
+        </div>
+        <div class="chart-wrapper" style="min-height: 340px;">
+          <canvas id="trajectoryChart" aria-label="رسم بياني لمسار مساهمة السياحة العالمية"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: GDP Multiplier -->
+    <section id="gdp-multiplier" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-group">
+          <span class="index-num" dir="ltr">01</span>
+          <span class="dossier-meta">التحليل الهيكلي للناتج المحلي الإجمالي</span>
+        </div>
+        <span class="dossier-meta">منهجية الحساب الفرعي للسياحة <bdi dir="ltr">TSA:RMF 2008</bdi></span>
+      </div>
+
+      <h2 class="section-title">المساهمة الكلية للسياحة تتجاوز ثلاثة أضعاف مساهمتها المباشرة</h2>
+      <p class="standfirst">بينما تقيس حسابات السياحة الفرعية (<bdi dir="ltr">TSA</bdi>) الأثر المباشر فقط (<bdi dir="ltr">30.9%</bdi>)، يكشف تحليل مجلس السفر والسياحة العالمي (<bdi dir="ltr">WTTC</bdi>) أن <bdi dir="ltr">69.1%</bdi> من القيمة المضافة تتولد عبر سلاسل الإمداد والاستثمارات وإنفاق العاملين.</p>
+
+      <div class="asymmetric-grid">
+        <div class="figure-card">
+          <div class="chart-header">
+            <div>
+              <h3 class="card-title">هيكل المساهمة الكلية في الناتج المحلي (<bdi dir="ltr">9.9</bdi> تريليون $ — بيانات 2023)</h3>
+              <p class="muted-caption">انقر على أي قناة أدناه لاستعراض تفاصيلها الاقتصادية وآلية انتقال الأثر</p>
+            </div>
+            <span class="tag-chip">المضاعف الكلي ≈ <bdi dir="ltr">3.24x</bdi></span>
+          </div>
+
+          <div class="chart-wrapper" style="min-height: 300px; margin-bottom: var(--space-md);">
+            <canvas id="multiplierChart" aria-label="توزيع الأثر المباشر وغير المباشر والمستحث في الناتج المحلي"></canvas>
+          </div>
+
+          <div class="channel-list" role="tablist" aria-label="قنوات الأثر المضاعف">
+            <button type="button" class="channel-btn active" id="ch-direct" onclick="selectMultiplierChannel('direct')">
+              <div>
+                <strong>1. الأثر المباشر (<bdi dir="ltr">Direct Contribution</bdi>)</strong>
+                <div class="muted-caption">الفنادق، شركات الطيران، وكالات السفر، والمطاعم السياحية</div>
+              </div>
+              <span class="channel-pct" dir="ltr">30.9%</span>
+            </button>
+            <button type="button" class="channel-btn" id="ch-supply" onclick="selectMultiplierChannel('supply')">
+              <div>
+                <strong>2. الأثر غير المباشر — سلاسل الإمداد (<bdi dir="ltr">Supply Chain</bdi>)</strong>
+                <div class="muted-caption">مشتريات الغذاء، الوقود، النظافة، التموين، وخدمات تكنولوجيا المعلومات</div>
+              </div>
+              <span class="channel-pct" dir="ltr">36.0%</span>
+            </button>
+            <button type="button" class="channel-btn" id="ch-govcap" onclick="selectMultiplierChannel('govcap')">
+              <div>
+                <strong>3. الأثر غير المباشر — الاستثمار والحكومة (<bdi dir="ltr">Investment & Gov</bdi>)</strong>
+                <div class="muted-caption">الإنفاق الرأسمالي (<bdi dir="ltr">6.0%</bdi>) والخدمات الجماعية والترويج (<bdi dir="ltr">7.9%</bdi>)</div>
+              </div>
+              <span class="channel-pct" dir="ltr">13.9%</span>
+            </button>
+            <button type="button" class="channel-btn" id="ch-induced" onclick="selectMultiplierChannel('induced')">
+              <div>
+                <strong>4. الأثر المستحث (<bdi dir="ltr">Induced Impact</bdi>)</strong>
+                <div class="muted-caption">إنفاق العاملين المباشرين وغير المباشرين لأجورهم داخل الاقتصاد المحلي</div>
+              </div>
+              <span class="channel-pct" dir="ltr">19.1%</span>
+            </button>
+          </div>
+        </div>
+
+        <div style="display:grid; gap:var(--space-md);">
+          <div class="aside-box" id="channel-detail-box">
+            <span class="dossier-pill" style="margin-bottom:var(--space-sm);">القناة المختارة</span>
+            <h3 class="card-title" id="channel-detail-title">الأثر المباشر: <bdi dir="ltr">3,059.3</bdi> مليار دولار (<bdi dir="ltr">2.8%</bdi> من الناتج العالمي)</h3>
+            <p class="prose" id="channel-detail-desc">يعكس القيمة المضافة للأنشطة التي تتعامل وجهاً لوجه مع السائح، وتشمل الإقامة الفندقية، النقل الجوي والبحري والبري للركاب (باستثناء التنقل اليومي)، وكالات السياحة، والمطاعم والترفيه المدعومة مباشرة بالإنفاق السياحي. يرتفع هذا المكون إلى <bdi dir="ltr">4,865.7</bdi> مليار دولار (<bdi dir="ltr">3.5%</bdi>) بحلول 2034.</p>
+          </div>
+
+          <div class="figure-card">
+            <h3 class="card-title">توازن الإنفاق السياحي الداخلي</h3>
+            <p class="muted-caption" style="margin-bottom:var(--space-md);">العمود الفقري للقطاع يعتمد على السياحة المحلية بنحو ثلاثة أرباع الإنفاق الكلي</p>
+
+            <div style="margin-bottom:var(--space-md);">
+              <div class="control-label">
+                <span>الإنفاق السياحي المحلي (<bdi dir="ltr">4,968.5</bdi> مليار $)</span>
+                <span dir="ltr">75.3%</span>
+              </div>
+              <div class="stacked-bar">
+                <div class="bar-seg seg-direct" style="width:75.3%;"></div>
+                <div class="bar-seg seg-supply" style="width:24.7%;"></div>
+              </div>
+              <div class="control-label" style="margin-top:var(--space-xs); color:var(--on-surface-variant);">
+                <span>صادرات الزوار الأجانب (<bdi dir="ltr">1,632.6</bdi> مليار $)</span>
+                <span dir="ltr">24.7%</span>
+              </div>
+            </div>
+
+            <div>
+              <div class="control-label">
+                <span>سياحة الترفيه (<bdi dir="ltr">5,296.0</bdi> مليار $)</span>
+                <span dir="ltr">80.2%</span>
+              </div>
+              <div class="stacked-bar">
+                <div class="bar-seg seg-govcap" style="width:80.2%;"></div>
+                <div class="bar-seg seg-induced" style="width:19.8%;"></div>
+              </div>
+              <div class="control-label" style="margin-top:var(--space-xs); color:var(--on-surface-variant);">
+                <span>سياحة الأعمال (<bdi dir="ltr">1,305.2</bdi> مليار $)</span>
+                <span dir="ltr">19.8%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="figure-card">
+            <h3 class="card-title">الشمول الاقتصادي والمنشآت الصغيرة</h3>
+            <ul style="margin:0; padding-inline-start:var(--space-lg); display:grid; gap:var(--space-xs);">
+              <li><strong><bdi dir="ltr">80%</bdi> من شركات السياحة</strong> هي مؤسسات متناهية الصغر وصغيرة ومتوسطة (<bdi dir="ltr">MSMEs</bdi>).</li>
+              <li><strong>الشباب</strong> يمثلون <bdi dir="ltr">15.7%</bdi> من عمالة السياحة مقابل <bdi dir="ltr">13.7%</bdi> في الاقتصاد الكلي.</li>
+              <li><strong>المرأة</strong> تشغل نحو <bdi dir="ltr">40%</bdi> من الوظائف المباشرة (و<bdi dir="ltr">54%</bdi> من القوى العاملة قبل الجائحة).</li>
+              <li><strong>تجارة الخدمات:</strong> مثلت عائدات التصدير السياحي (<bdi dir="ltr">1.8T$</bdi> في 2023) نحو <bdi dir="ltr">23%</bdi> من تجارة الخدمات العالمية و<bdi dir="ltr">6%</bdi> من إجمالي الصادرات.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Employment & 2035 Workforce Shortfall -->
+    <section id="workforce-2035" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-group">
+          <span class="index-num" dir="ltr">02</span>
+          <span class="dossier-meta">التوظيف وسوق العمل وأزمة المهارات</span>
+        </div>
+        <span class="dossier-meta">دراسة WTTC وأوكسفورد إيكونوميكس (<bdi dir="ltr">20</bdi> اقتصاداً رئيسياً)</span>
+      </div>
+
+      <h2 class="section-title"><bdi dir="ltr">91</bdi> مليون وظيفة جديدة بحلول 2035 مقابل عجز هيكلي بـ <bdi dir="ltr">43.1</bdi> مليون عامل</h2>
+      <p class="standfirst">سيوفر القطاع ثلث صافي الوظائف الجديدة عالمياً خلال العقد المقبل، لكن تسارع الطلب يفوق المعروض الديموغرافي في 20 اقتصاداً رئيسياً، ليبلغ العجز في الضيافة وحدها <bdi dir="ltr">8.6</bdi> مليون عامل (<bdi dir="ltr">-18%</bdi>).</p>
+
+      <div class="asymmetric-grid-reverse">
+        <div style="display:grid; gap:var(--space-md);">
+          <div class="figure-card">
+            <h3 class="card-title">توزيع العجز المتوقع حسب مستوى المهارة (2035)</h3>
+            <p class="muted-caption" style="margin-bottom:var(--space-md);">الأدوار المعتمدة على التفاعل البشري المباشر تسجل الفجوة الأكبر لصعوبة أتمتتها بالكامل</p>
+            <div style="display:grid; gap:var(--space-sm);">
+              <div>
+                <div class="control-label">
+                  <span>مهارات منخفضة (خدمات مباشرة وضيافة)</span>
+                  <span dir="ltr">20.1M (47%)</span>
+                </div>
+                <div class="stacked-bar"><div class="bar-seg seg-induced" style="width:47%;"></div></div>
+              </div>
+              <div>
+                <div class="control-label">
+                  <span>مهارات متوسطة (تشغيل وإدارة ميدانية)</span>
+                  <span dir="ltr">13.1M (30%)</span>
+                </div>
+                <div class="stacked-bar"><div class="bar-seg seg-supply" style="width:30%;"></div></div>
+              </div>
+              <div>
+                <div class="control-label">
+                  <span>مهارات عليا (إدارة رقمية وتخطيط استراتيجي)</span>
+                  <span dir="ltr">9.9M (23%)</span>
+                </div>
+                <div class="stacked-bar"><div class="bar-seg seg-direct" style="width:23%;"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="aside-box">
+            <h3 class="card-title">خمس قوى كبرى تعيد تشكيل العمل السياحي</h3>
+            <ul style="margin:0; padding-inline-start:var(--space-lg); display:grid; gap:var(--space-xs); font-size:0.9375rem;">
+              <li><strong>التحول التكنولوجي والذكاء الاصطناعي:</strong> سد الفجوات ورفع الإنتاجية (<bdi dir="ltr">9.7%</bdi> أولوية إعادة التأهيل).</li>
+              <li><strong>التحولات الديموغرافية:</strong> شيخوخة القوى العاملة في الاقتصادات المرتفعة الدخل مقابل نمو الشباب في الدول النامية.</li>
+              <li><strong>الانتقال الأخضر:</strong> مهارات الاستدامة وخفض البصمة الكربونية.</li>
+              <li><strong>عدم اليقين الاقتصادي:</strong> ضغوط كلفة المعيشة وتنافس القطاعات على الكفاءات.</li>
+              <li><strong>التشرذم الجيو-اقتصادي:</strong> قيود التجارة وتنقل العمالة عبر الحدود.</li>
+            </ul>
+          </div>
+
+          <div class="figure-card">
+            <h3 class="card-title">نماذج استجابة دولية فاعلة</h3>
+            <p class="prose" style="font-size:0.9375rem; margin-bottom:var(--space-xs);"><strong>المملكة العربية السعودية:</strong> ارتفعت نسبة مشاركة المرأة إلى نحو <bdi dir="ltr">46%</bdi> من القوى العاملة السياحية، مع توفير أكثر من <bdi dir="ltr">649,000</bdi> فرصة تدريبية وتأسيس أكاديمية الرياض الدولية للسياحة.</p>
+            <p class="prose" style="font-size:0.9375rem; margin:0;"><strong>أستراليا ومنظمة OECD:</strong> برنامج تنقل العمالة في المحيط الهادئ (<bdi dir="ltr">PALM</bdi>) الذي وظف أكثر من <bdi dir="ltr">800</bdi> عامل في قطاع الإيواء، بالتوازي مع توصيات <bdi dir="ltr">OECD</bdi> لتحسين العقود وبيئة العمل والربط بالتعليم المهني.</p>
+          </div>
+        </div>
+
+        <div class="figure-card">
+          <div class="chart-header">
+            <div>
+              <h3 class="card-title">خريطة العجز الوظيفي المتوقع بحلول 2035 في 20 اقتصاداً</h3>
+              <p class="muted-caption">تتباين الضغوط بين الحجم المطلق (الصين والهند) والنسبة الحرجة إلى إجمالي الطلب (اليابان واليونان وألمانيا)</p>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-secondary btn-toggle active" id="btn-gap-abs" onclick="setWorkforceView('abs')">العجز المطلق (ألف وظيفة)</button>
+              <button type="button" class="btn btn-secondary btn-toggle" id="btn-gap-pct" onclick="setWorkforceView('pct')">النسبة من الطلب (%)</button>
+            </div>
+          </div>
+          <div class="chart-wrapper" style="min-height: 490px;">
+            <canvas id="workforceChart" aria-label="العجز الوظيفي المتوقع في 2035 حسب الدولة"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Eight Types of Tourism -->
+    <section id="tourism-types" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-group">
+          <span class="index-num" dir="ltr">03</span>
+          <span class="dossier-meta">تنويع المنتج السياحي العالمي</span>
+        </div>
+        <span class="dossier-meta">تصنيف تقرير مركز المعلومات ودعم اتخاذ القرار</span>
+      </div>
+
+      <h2 class="section-title">الأنواع الثمانية الرئيسية للسياحة المحركة للاقتصاد العالمي</h2>
+      <p class="standfirst">لم تعد السياحة مقتصرة على التنقل والترفيه التقليدي؛ بل تتوزع القيمة الاقتصادية على ثمانية مسارات متخصصة تسهم في تعظيم العائد وتقليل الموسمية. انقر على أي نمط لاستعراض أثره الاقتصادي.</p>
+
+      <div class="card-grid-4" id="tourism-types-grid" style="margin-bottom: var(--space-lg);">
+        <!-- Rendered cleanly by JS from verified source taxonomy -->
+      </div>
+
+      <div class="aside-box" id="tourism-type-spotlight">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--space-sm); margin-bottom:var(--space-sm);">
+          <span class="dossier-pill" id="type-spotlight-badge">سياحة الأعمال والمؤتمرات</span>
+          <span class="dossier-meta" id="type-spotlight-tag">النمط <bdi dir="ltr">02 / 08</bdi></span>
+        </div>
+        <h3 class="card-title" id="type-spotlight-title">سياحة الأعمال (<bdi dir="ltr">Business & MICE</bdi>)</h3>
+        <p class="prose" id="type-spotlight-desc">تمثل <bdi dir="ltr">19.8%</bdi> من الإنفاق السياحي الداخلي عالمياً (<bdi dir="ltr">1.3</bdi> تريليون دولار في 2023 بنمو <bdi dir="ltr">+22.4%</bdi>)، وتتميز بارتفاع متوسط إنفاق الفرد، وتحفيزها لقطاعات الطيران والفنادق الفاخرة والمعارض الدولية؛ مثل مساهمة سياحة الاجتماعات في مدريد بـ <bdi dir="ltr">5.52</bdi> مليار يورو في 2025.</p>
+      </div>
+    </section>
+
+    <!-- Section 5: Urban Tourism -->
+    <section id="urban-tourism" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-group">
+          <span class="index-num" dir="ltr">04</span>
+          <span class="dossier-meta">المدن كمحركات للتشغيل والنمو المحلي</span>
+        </div>
+        <span class="dossier-meta">تحليل مجموعة البنك الدولي (<bdi dir="ltr">2025</bdi>)</span>
+      </div>
+
+      <h2 class="section-title">السياحة الحضرية تستأثر بـ <bdi dir="ltr">75%</bdi> من النشاط السياحي العالمي وتتحول إلى قاطرة للوظائف</h2>
+      <p class="standfirst">عندما تستثمر المدن في البنية التحتية والتراث والخدمات العامة، فإنها تحول تدفق الزوار إلى فرص معيشية مباشرة للسكان المحليين، من الفنادق والمطاعم إلى الحرفيين والمرشدين.</p>
+
+      <div class="kpi-grid">
+        <div class="figure-card">
+          <p class="kpi-label">حصة الوجهات الحضرية عالمياً</p>
+          <p class="value" dir="ltr">75%</p>
+          <p class="kpi-delta">ونصف الزيارات الدولية تتركز في المدن الكبرى</p>
+        </div>
+        <div class="figure-card">
+          <p class="kpi-label">نموذج التركز الحضري (كولومبيا)</p>
+          <p class="value" dir="ltr">85%</p>
+          <p class="kpi-delta">من إجمالي إنفاق السياح يتم في 6 مدن فقط</p>
+        </div>
+        <div class="figure-card">
+          <p class="kpi-label">زوار مدينة مراكش (2024)</p>
+          <p class="value"><bdi dir="ltr">~4</bdi> مليون</p>
+          <p class="kpi-delta positive">دعم واسع للفنادق، المرشدين، الحرفيين، والباعة</p>
+        </div>
+        <div class="figure-card">
+          <p class="kpi-label">محفظة البنك الدولي السياحية (2025)</p>
+          <p class="value" dir="ltr">66 مشروعاً</p>
+          <p class="kpi-delta">نشطاً عالمياً لتمويل البنية التحتية والحوكمة</p>
+        </div>
+      </div>
+
+      <div class="card-grid-2">
+        <div class="figure-card">
+          <h3 class="card-title">شواهد ميدانية: كيف تغير البنية التحتية اقتصاد المدن؟</h3>
+          <div class="data-table-wrap">
+            <table class="dossier-table">
+              <thead>
+                <tr>
+                  <th>الدولة / المدينة</th>
+                  <th>نطاق المشروع الحضري</th>
+                  <th>الأثر الاقتصادي والوظيفي الموثق</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>المغرب (مراكش)</strong></td>
+                  <td>مركز تاريخي نابض وبنية ضيافة متكاملة</td>
+                  <td>استقبال قرابة 4 ملايين سائح في 2024، وتعزيز سبل العيش من الفنادق إلى الحرف اليدوية.</td>
+                </tr>
+                <tr>
+                  <td><strong>ألبانيا (بيرات وساراندا)</strong></td>
+                  <td>ترميم المواقع التاريخية وتحديث الطرق والساحات</td>
+                  <td>توليد فرص اقتصادية ووظائف جديدة وربط المدن بالمجتمعات الريفية المحيطة.</td>
+                </tr>
+                <tr>
+                  <td><strong>الهند (أوتار براديش)</strong></td>
+                  <td>تطوير السياحة الحضرية المراعية لمصالح الفقراء</td>
+                  <td>توفير نحو <bdi dir="ltr">3,000</bdi> وظيفة وارتفاع الزوار المحليين بنسبة <bdi dir="ltr">40%</bdi> (من <bdi dir="ltr">43M</bdi> إلى <bdi dir="ltr">60M</bdi>).</td>
+                </tr>
+                <tr>
+                  <td><strong>تنزانيا (زنجبار)</strong></td>
+                  <td>برنامج تعزيز النمو الشامل في 3 قرى</td>
+                  <td>تدريب وتأمين فرص عمل لـ <bdi dir="ltr">600</bdi> من السكان للاندماج في اقتصاد السياحة.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="aside-box">
+          <h3 class="card-title">معادلة النجاح الحضري وإدارة المخاطر</h3>
+          <p class="prose" style="font-size:0.9375rem;">تؤكد تجارب البنك الدولي ومنظمة التعاون الاقتصادي والتنمية (<bdi dir="ltr">OECD</bdi>) أن البنية التحتية وحدها لا تكفي، بل يتطلب الأمر <strong>ثلاث ركائز متلازمة</strong>:</p>
+          <ul style="margin:0 0 var(--space-md) 0; padding-inline-start:var(--space-lg); display:grid; gap:var(--space-xs); font-size:0.9375rem;">
+            <li><strong>حوكمة وتنسيق مؤسسي:</strong> ربط البلديات بالوزارات وشراكات القطاع الخاص لتعزيز الضيافة والمطاعم.</li>
+            <li><strong>ضبط الإفراط السياحي (<bdi dir="ltr">Overtourism</bdi>):</strong> إدارة الضغوط على الإسكان والخدمات (مثل لائحة الاتحاد الأوروبي 2024 لشفافية الإيجار قصير الأجل).</li>
+            <li><strong>الاستدامة والتنقل الأخضر:</strong> مسارات المشاة والدراجات وحماية التراث الثقافي من التسليع المفرط (مثل تجربة غروسيتو في إيطاليا).</li>
+          </ul>
+          <span class="tag-chip">رؤية اليوم العالمي للمدن: السياحة استثمار في كرامة السكان</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: Middle East Recovery & Arab Leaders -->
+    <section id="mena-recovery" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-group">
+          <span class="index-num" dir="ltr">05</span>
+          <span class="dossier-meta">الصدارة الإقليمية والاستثمار الأجنبي المباشر</span>
+        </div>
+        <span class="dossier-meta">UN Tourism · FDI Intelligence · IDSC</span>
+      </div>
+
+      <h2 class="section-title">الشرق الأوسط يقود التعافي العالمي بنسبة <bdi dir="ltr">122%</bdi> ويسجل أقوى نمو في الاستثمار السياحي</h2>
+      <p class="standfirst">تجاوزت منطقة الشرق الأوسط وحدها مستويات ما قبل الجائحة في أعداد الوافدين (<bdi dir="ltr">+22%</bdi>) والعائدات (<bdi dir="ltr">+45%</bdi> لتبلغ 137 مليار دولار)، وتصدرت العالم في نمو مشاريع الاستثمار الأجنبي المباشر (<bdi dir="ltr">+68.6%</bdi>).</p>
+
+      <div class="asymmetric-grid" style="margin-bottom: var(--space-lg);">
+        <div class="figure-card">
+          <div class="chart-header">
+            <div>
+              <h3 class="card-title">تفاوت التعافي الإقليمي لعائدات السياحة الدولية (2023 مقابل 2019)</h3>
+              <p class="muted-caption">النسبة المئوية للتغير الحقيقي في العائدات بالأسعار الثابتة (المصدر: منظمة السياحة العالمية)</p>
+            </div>
+          </div>
+          <div class="chart-wrapper" style="min-height: 310px;">
+            <canvas id="regionalChart" aria-label="مقارنة تعافي العائدات السياحية حسب الأقاليم العالمية"></canvas>
+          </div>
+        </div>
+
+        <div class="figure-card">
+          <h3 class="card-title">تدفقات الاستثمار الأجنبي المباشر (<bdi dir="ltr">FDI 2019–2023</bdi>)</h3>
+          <p class="muted-caption" style="margin-bottom:var(--space-md);">تقرير الاستثمار السياحي (<bdi dir="ltr">FDI Intelligence</bdi> بالتعاون مع <bdi dir="ltr">UN Tourism</bdi>)</p>
+          <ul style="margin:0; padding-inline-start:var(--space-lg); display:grid; gap:var(--space-sm); font-size:0.9375rem;">
+            <li><strong>الشرق الأوسط وأفريقيا:</strong> سجلت <bdi dir="ltr">314</bdi> مشروعاً باستثمارات رأسمالية بلغت <bdi dir="ltr">18.1</bdi> مليار دولار، وخلقت <bdi dir="ltr">40.7</bdi> ألف وظيفة، مع ارتفاع <bdi dir="ltr">+68.6%</bdi> في 2023 مقارنة بـ 2019 (تليها أمريكا الشمالية <bdi dir="ltr">+54.5%</bdi> وأوروبا <bdi dir="ltr">+44.9%</bdi>).</li>
+            <li><strong>حصة أوروبا من المشاريع:</strong> <bdi dir="ltr">44.6%</bdi> عالمياً (<bdi dir="ltr">867</bdi> مشروعاً من أصل <bdi dir="ltr">1,943</bdi>).</li>
+            <li><strong>كبار المستقبلين عالمياً:</strong> الولايات المتحدة (<bdi dir="ltr">150</bdi> مشروعاً / <bdi dir="ltr">7.7%</bdi>)، المملكة المتحدة (<bdi dir="ltr">135</bdi> / <bdi dir="ltr">6.9%</bdi>)، ألمانيا (<bdi dir="ltr">122</bdi> / <bdi dir="ltr">6.3%</bdi>)، ثم <strong>الإمارات العربية المتحدة</strong> رابعاً (<bdi dir="ltr">120</bdi> مشروعاً / <bdi dir="ltr">6.2%</bdi>).</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Arab Countries Interactive Spotlight -->
+      <div class="figure-card">
+        <div class="chart-header">
+          <div>
+            <h3 class="card-title">ملفات الأداء العربي الرائد: مصر، السعودية، الإمارات، وقطر</h3>
+            <p class="muted-caption">استعرض مؤشرات الأداء الكلي والمسار التاريخي لكل دولة عربية في المصادر</p>
+          </div>
+          <div class="country-tabs" role="tablist" aria-label="اختيار الدولة العربية">
+            <button type="button" class="btn btn-secondary btn-toggle active" id="tab-egypt" onclick="selectCountry('egypt')">مصر (2015–2025)</button>
+            <button type="button" class="btn btn-secondary btn-toggle" id="tab-ksa" onclick="selectCountry('ksa')">السعودية</button>
+            <button type="button" class="btn btn-secondary btn-toggle" id="tab-uae" onclick="selectCountry('uae')">الإمارات</button>
+            <button type="button" class="btn btn-secondary btn-toggle" id="tab-qatar" onclick="selectCountry('qatar')">قطر</button>
+          </div>
+        </div>
+
+        <div class="asymmetric-grid">
+          <div id="country-detail-panel">
+            <!-- Populated dynamically by JS with clean grounded content -->
+          </div>
+          <div>
+            <div class="chart-wrapper" style="min-height: 290px;">
+              <canvas id="countryChart" aria-label="مؤشرات السياحة في الدولة المختارة"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 7: Interactive Calculators -->
+    <section id="calculators" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-group">
+          <span class="index-num" dir="ltr">06</span>
+          <span class="dossier-meta">مختبر المحاكاة والحاسبات التفاعلية</span>
+        </div>
+        <span class="dossier-meta">حساب الأثر المضاعف ومحاكاة فجوة 2035</span>
+      </div>
+
+      <h2 class="section-title">حاسبات اقتصادية تفاعلية لاختبار السياسات والسيناريوهات</h2>
+      <p class="standfirst">تستند الحاسبتان التاليتان إلى معاملات التوزيع الهيكلي لمجلس السفر والسياحة العالمي (<bdi dir="ltr">WTTC</bdi>) ونتائج دراسة <bdi dir="ltr">Oxford Economics</bdi> لـ 20 اقتصاداً. تُحفظ تعديلاتك تلقائياً ضمن جلسة العمل.</p>
+
+      <div class="card-grid-2">
+        <!-- Calculator 1: GDP & Jobs Multiplier -->
+        <div class="calc-panel" id="calc-multiplier-panel">
+          <div>
+            <span class="dossier-pill" style="margin-bottom:var(--space-xs);">الحاسبة 01</span>
+            <h3 class="card-title">حاسبة الأثر المضاعف للإنفاق السياحي (GDP والوظائف)</h3>
+            <p class="muted-caption">احسب كيف يتضاعف الإنفاق السياحي المباشر عبر سلاسل الإمداد والاستثمار والإنفاق المستحث.</p>
+          </div>
+
+          <div class="btn-row" role="group" aria-label="سيناريوهات جاهزة للحاسبة">
+            <button type="button" class="btn btn-secondary" onclick="applyMultPreset(50, 35, 3.24)">مشروع سياحي (<bdi dir="ltr">50M$</bdi>)</button>
+            <button type="button" class="btn btn-secondary" onclick="applyMultPreset(1200, 45, 3.24)">وجهة حضرية (<bdi dir="ltr">1.2B$</bdi>)</button>
+            <button type="button" class="btn btn-secondary" onclick="applyMultPreset(16700, 75, 3.24)">نموذج مصر (<bdi dir="ltr">16.7B$</bdi>)</button>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="input-direct-spend">
+              <span>حجم الإنفاق السياحي المباشر (مليون دولار)</span>
+              <span dir="ltr" id="label-spend-readout">500 M$</span>
+            </label>
+            <div class="dual-input-row">
+              <input type="range" id="slider-direct-spend" min="10" max="20000" step="10" value="500" oninput="syncSpendFromSlider(this.value)">
+              <input type="number" id="input-direct-spend" min="10" max="50000" step="10" value="500" oninput="syncSpendFromInput(this.value)">
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="input-foreign-share">
+              <span>حصة إنفاق الزوار الدوليين من الإجمالي (<bdi dir="ltr">%</bdi>)</span>
+              <span dir="ltr" id="label-foreign-readout">24.7%</span>
+            </label>
+            <div class="dual-input-row">
+              <input type="range" id="slider-foreign-share" min="5" max="95" step="0.5" value="24.7" oninput="syncForeignFromSlider(this.value)">
+              <input type="number" id="input-foreign-share" min="5" max="95" step="0.5" value="24.7" oninput="syncForeignFromInput(this.value)">
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="select-multiplier-regime">درجة التشابك الاقتصادي (المضاعف الكلي)</label>
+            <select id="select-multiplier-regime" onchange="updateMultiplierCalc()">
+              <option value="2.5">اقتصاد مرتفع التسرب للاستيراد (2.50x)</option>
+              <option value="3.24" selected>المعيار العالمي WTTC (3.24x — نسبة مباشر 30.9%)</option>
+              <option value="3.6">اقتصاد قوي سلاسل الإمداد المحلية (3.60x)</option>
+            </select>
+          </div>
+
+          <div>
+            <div class="control-label" style="margin-bottom:var(--space-xs);">
+              <span>توزيع الأثر المتولد</span>
+              <span id="calc-mult-ratio" dir="ltr">3.24x</span>
+            </div>
+            <div class="stacked-bar" id="calc-mult-bar">
+              <div class="bar-seg seg-direct" id="seg-c-direct" style="width:30.9%;"></div>
+              <div class="bar-seg seg-supply" id="seg-c-supply" style="width:36.0%;"></div>
+              <div class="bar-seg seg-govcap" id="seg-c-govcap" style="width:13.9%;"></div>
+              <div class="bar-seg seg-induced" id="seg-c-induced" style="width:19.1%;"></div>
+            </div>
+            <div class="legend-row" style="margin-top:var(--space-xs);">
+              <span class="legend-item"><span class="legend-dot" style="background:var(--data-1);"></span>مباشر</span>
+              <span class="legend-item"><span class="legend-dot" style="background:var(--data-2);"></span>سلاسل الإمداد</span>
+              <span class="legend-item"><span class="legend-dot" style="background:var(--data-3);"></span>استثمار وحكومة</span>
+              <span class="legend-item"><span class="legend-dot" style="background:var(--data-4);"></span>مستحث</span>
+            </div>
+          </div>
+
+          <div class="calc-results-grid">
+            <div class="mini-stat">
+              <div class="kpi-label">إجمالي الأثر في الناتج (GDP)</div>
+              <div class="mini-val" id="res-total-gdp" dir="ltr">$1,620M</div>
+            </div>
+            <div class="mini-stat">
+              <div class="kpi-label">الأثر غير المباشر والمستحث</div>
+              <div class="mini-val" id="res-indirect-gdp" dir="ltr">$1,120M</div>
+            </div>
+            <div class="mini-stat">
+              <div class="kpi-label">الوظائف الكلية المقدرة</div>
+              <div class="mini-val" id="res-total-jobs" dir="ltr">53,938</div>
+            </div>
+            <div class="mini-stat">
+              <div class="kpi-label">عائدات النقد الأجنبي</div>
+              <div class="mini-val" id="res-foreign-fx" dir="ltr">$123.5M</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Calculator 2: 2035 Workforce Gap Simulator -->
+        <div class="calc-panel" id="calc-workforce-panel">
+          <div>
+            <span class="dossier-pill" style="margin-bottom:var(--space-xs);">الحاسبة 02</span>
+            <h3 class="card-title">محاكي فجوة القوى العاملة والمهارات حتى 2035</h3>
+            <p class="muted-caption">اختر أحد الاقتصادات الـ 20 المدروسة واختبر أثر السياسات في تقليص العجز الوظيفي.</p>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="select-economy-2035">الاقتصاد / التكتل (بيانات 2035 المرجعية)</label>
+            <select id="select-economy-2035" onchange="updateWorkforceCalc()">
+              <!-- Options populated via JS for exact 20 economies -->
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="input-ai-mitigation">
+              <span>تبني الذكاء الاصطناعي وأتمتة المهام (<bdi dir="ltr">%</bdi> تقليص من الفجوة)</span>
+              <span dir="ltr" id="label-ai-readout">15%</span>
+            </label>
+            <div class="dual-input-row">
+              <input type="range" id="slider-ai-mitigation" min="0" max="40" step="1" value="15" oninput="syncAiFromSlider(this.value)">
+              <input type="number" id="input-ai-mitigation" min="0" max="40" step="1" value="15" oninput="syncAiFromInput(this.value)">
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="input-train-mitigation">
+              <span>برامج التدريب المدمج والأكاديميات السياحية (<bdi dir="ltr">%</bdi>)</span>
+              <span dir="ltr" id="label-train-readout">20%</span>
+            </label>
+            <div class="dual-input-row">
+              <input type="range" id="slider-train-mitigation" min="0" max="45" step="1" value="20" oninput="syncTrainFromSlider(this.value)">
+              <input type="number" id="input-train-mitigation" min="0" max="45" step="1" value="20" oninput="syncTrainFromInput(this.value)">
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="input-retention-mitigation">
+              <span>تحسين الأجور ودمج الشباب والمرأة والعمل المرن (<bdi dir="ltr">%</bdi>)</span>
+              <span dir="ltr" id="label-ret-readout">15%</span>
+            </label>
+            <div class="dual-input-row">
+              <input type="range" id="slider-retention-mitigation" min="0" max="40" step="1" value="15" oninput="syncRetFromSlider(this.value)">
+              <input type="number" id="input-retention-mitigation" min="0" max="40" step="1" value="15" oninput="syncRetFromInput(this.value)">
+            </div>
+          </div>
+
+          <div class="calc-results-grid">
+            <div class="mini-stat">
+              <div class="kpi-label">العجز الأساسي 2035</div>
+              <div class="mini-val" id="res-base-deficit" dir="ltr">6,387k (-21%)</div>
+            </div>
+            <div class="mini-stat">
+              <div class="kpi-label">الوظائف المعوضة بالسياسات</div>
+              <div class="mini-val" id="res-mitigated-jobs" style="color:var(--positive);" dir="ltr">+3,194k</div>
+            </div>
+            <div class="mini-stat">
+              <div class="kpi-label">صافي العجز المتبقي</div>
+              <div class="mini-val" id="res-net-deficit" dir="ltr">3,193k</div>
+            </div>
+            <div class="mini-stat">
+              <div class="kpi-label">الفجوة الحرجة في المهارات الدنيا (<bdi dir="ltr">47%</bdi>)</div>
+              <div class="mini-val" id="res-low-skill-gap" dir="ltr">1,501k</div>
+            </div>
+          </div>
+
+          <div class="btn-row" style="justify-content:space-between;">
+            <span class="inline-status" id="calc-save-status">جاهز للمحاكاة</span>
+            <button type="button" class="btn btn-secondary" id="btn-reset-calcs" onclick="resetCalculators(this)">إعادة ضبط الحاسبات</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 8: FAQ & Sources -->
+    <section id="faq" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-group">
+          <span class="index-num" dir="ltr">07</span>
+          <span class="dossier-meta">الأسئلة الشائعة والتوثيق المرجعي</span>
+        </div>
+        <span class="dossier-meta">إجابات منهجية مركزة</span>
+      </div>
+
+      <h2 class="section-title">الأسئلة الشائعة حول اقتصاديات السياحة والعمالة</h2>
+
+      <div class="asymmetric-grid">
+        <div class="faq-list" id="faq-container">
+          <div class="faq-item open">
+            <button type="button" class="faq-trigger" aria-expanded="true" onclick="toggleFaq(this)">
+              <span>ما الفرق بين المساهمة المباشرة والمساهمة الكلية للسياحة في الناتج المحلي الإجمالي؟</span>
+              <i data-lucide="chevron-down" style="width:18px;height:18px;flex-shrink:0;" aria-hidden="true"></i>
+            </button>
+            <div class="faq-panel">
+              تقيس المساهمة المباشرة (وفق منهجية الحساب الفرعي للسياحة <bdi dir="ltr">TSA:RMF 2008</bdi>) القيمة المضافة للأنشطة المتصلة مباشرة بالسائح كالفنادق وشركات الطيران والمطاعم، وتمثل نحو <bdi dir="ltr">30.9%</bdi> من الأثر الكلي (<bdi dir="ltr">2.8%</bdi> إلى <bdi dir="ltr">3.5%</bdi> من الناتج العالمي). أما المساهمة الكلية فتضيف الأثر غير المباشر (سلاسل الإمداد والاستثمارات الرأسمالية والإنفاق الحكومي الجماعي بنسبة <bdi dir="ltr">50.0%</bdi>) والأثر المستحث (إنفاق أجور العاملين بنسبة <bdi dir="ltr">19.1%</bdi>)، ما يجعل الأثر الكلي يفوق ثلاثة أضعاف الأثر المباشر.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" onclick="toggleFaq(this)">
+              <span>لماذا يُتوقع عجز بـ 43.1 مليون عامل في 2035 رغم خلق 91 مليون وظيفة جديدة؟</span>
+              <i data-lucide="chevron-down" style="width:18px;height:18px;flex-shrink:0;" aria-hidden="true"></i>
+            </button>
+            <div class="faq-panel">
+              ينمو طلب قطاع السفر والسياحة بوتيرة أسرع من نمو الاقتصاد الكلي ومن نمو القوى العاملة في سن العمل، خاصة في الدول ذات الشيخوخة السكانية كاليابان (<bdi dir="ltr">-29%</bdi>) وألمانيا (<bdi dir="ltr">-26%</bdi>). كما يرتفع متوسط المستوى التعليمي والمهاري عالمياً بينما يظل <bdi dir="ltr">47%</bdi> من العجز متركزاً في الوظائف منخفضة المهارة المعتمدة على التفاعل البشري والتي يصعب أتمتتها بالكامل.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" onclick="toggleFaq(this)">
+              <span>أيهما أكبر وزناً في الاقتصاد: الإنفاق السياحي المحلي أم إنفاق الزوار الدوليين؟</span>
+              <i data-lucide="chevron-down" style="width:18px;height:18px;flex-shrink:0;" aria-hidden="true"></i>
+            </button>
+            <div class="faq-panel">
+              يشكل الإنفاق السياحي المحلي <bdi dir="ltr">75.3%</bdi> من إجمالي الإنفاق السياحي الداخلي عالمياً (<bdi dir="ltr">4,968.5</bdi> مليار دولار في 2023)، وهو صمام الأمان ضد الأزمات الخارجية. في المقابل، يمثل إنفاق الزوار الأجانب (<bdi dir="ltr">24.7%</bdi> أو <bdi dir="ltr">1,632.6</bdi> مليار دولار) مصدراً حيوياً للنقد الأجنبي وصادرات الخدمات، ويتوقع أن ينمو بوتيرة أسرع (<bdi dir="ltr">4.5%</bdi> سنوياً) مقارنة بالإنفاق المحلي (<bdi dir="ltr">3.4%</bdi>) حتى 2034.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" onclick="toggleFaq(this)">
+              <span>ما الذي منح منطقة الشرق الأوسط صدارة التعافي العالمي وتدفقات الاستثمار؟</span>
+              <i data-lucide="chevron-down" style="width:18px;height:18px;flex-shrink:0;" aria-hidden="true"></i>
+            </button>
+            <div class="faq-panel">
+              تضافرت عدة عوامل موثقة: تسهيل إجراءات التأشيرات، الاستثمار الضخم في المشاريع والوجهات الجديدة، استضافة الفعاليات العالمية الكبرى، والتركيز على تنويع الاقتصادات. وقد مكن هذا الشرق الأوسط من بلوغ <bdi dir="ltr">122%</bdi> من أعداد السياح و<bdi dir="ltr">+45%</bdi> في العائدات، مع قفزة <bdi dir="ltr">+68.6%</bdi> في مشاريع الاستثمار الأجنبي المباشر السياحي في الشرق الأوسط وأفريقيا.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" onclick="toggleFaq(this)">
+              <span>كيف توازن المدن بين مكاسب السياحة الحضرية ومخاطر الإفراط السياحي؟</span>
+              <i data-lucide="chevron-down" style="width:18px;height:18px;flex-shrink:0;" aria-hidden="true"></i>
+            </button>
+            <div class="faq-panel">
+              تستحوذ المدن على <bdi dir="ltr">75%</bdi> من السياحة العالمية، ولكن الإفراط السياحي يرفع أسعار السكن ويضغط على المرافق. الحل وفق البنك الدولي ومنظمة <bdi dir="ltr">OECD</bdi> يكمن في توزيع التدفقات خارج مواسم الذروة، وتنظيم منصات الإيجار قصير الأجل (كلائحة الاتحاد الأوروبي 2024)، والاستثمار في النقل المستدام وتأهيل السكان المحليين لامتلاك زمام الأنشطة السياحية.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" onclick="toggleFaq(this)">
+              <span>ما دلالات الأرقام القياسية الجديدة لقطاع السياحة في مصر لعام 2024/2025؟</span>
+              <i data-lucide="chevron-down" style="width:18px;height:18px;flex-shrink:0;" aria-hidden="true"></i>
+            </button>
+            <div class="faq-panel">
+              تشير بيانات البنك المركزي ومركز المعلومات بمجلس الوزراء إلى ارتفاع مساهمة السياحة في الناتج المحلي المصري إلى أعلى مستوى خلال عقد عند <bdi dir="ltr">3.7%</bdi> (مقارنة بـ <bdi dir="ltr">2.4%</bdi> في 2021/2022)، وتسجيل إيرادات قياسية بلغت <bdi dir="ltr">16.7</bdi> مليار دولار بنمو <bdi dir="ltr">56.1%</bdi>، مدعومة بتقدم ترتيب مصر إلى المركز <bdi dir="ltr">61</bdi> عالمياً في مؤشر التنافسية ورضا فندقي بلغ <bdi dir="ltr">85.1%</bdi>.
+            </div>
+          </div>
+        </div>
+
+        <div class="aside-box">
+          <h3 class="card-title">المصادر والمرجعية العلمية للتقرير</h3>
+          <p class="prose" style="font-size:0.9375rem;">بُني هذا الموقع التفاعلي بالاعتماد الحصري على المعطيات الإحصائية والتحليلية الواردة في المصادر المرفقة:</p>
+          <ul style="margin:0; padding-inline-start:var(--space-lg); display:grid; gap:var(--space-xs); font-size:0.9rem; color:var(--on-surface-variant);">
+            <li>المجلس العالمي للسفر والسياحة (<bdi dir="ltr">WTTC</bdi>): تقارير الأثر الاقتصادي العالمي <bdi dir="ltr">2024</bdi>، وتقرير مستقبل القوى العاملة في السفر والسياحة <bdi dir="ltr">2035</bdi> بالتعاون مع <bdi dir="ltr">Oxford Economics</bdi>.</li>
+            <li>منظمة الأمم المتحدة للسياحة (<bdi dir="ltr">UN Tourism</bdi>): نشرة أبرز مؤشرات السياحة الدولية <bdi dir="ltr">2024</bdi> وتقرير الاستثمار السياحي مع وحدة <bdi dir="ltr">FDI Intelligence</bdi>.</li>
+            <li>منظمة التعاون الاقتصادي والتنمية (<bdi dir="ltr">OECD</bdi>): اتجاهات وسياسات السياحة <bdi dir="ltr">2024</bdi> وتعزيز القوى العاملة السياحية.</li>
+            <li>مجموعة البنك الدولي: مدونة مدن ناجحة والسياحة الحضرية وكيف تسهم في توفير الوظائف (<bdi dir="ltr">2025</bdi>).</li>
+            <li>مركز المعلومات ودعم اتخاذ القرار بمجلس الوزراء المصري: تقرير الاستثمار السياحي ومحفزات النمو عالمياً ومحلياً (صوت / البنك المركزي / فيتش سوليوشنز).</li>
+            <li>دراسات الموارد البشرية في الضيافة (<bdi dir="ltr">FINIZ</bdi> / <bdi dir="ltr">Hotel Dive</bdi>) وتغطيات الجزيرة نت و <bdi dir="ltr">Robb Report</bdi>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer with Prominent Author Signature -->
+    <footer class="site-footer">
+      <div class="footer-signature-box">
+        <div class="author-banner-content">
+          <div class="author-icon-box" aria-hidden="true">
+            <i data-lucide="award" style="width:22px;height:22px;"></i>
+          </div>
+          <div>
+            <p class="author-kicker">الاعتماد العلمي والأكاديمي</p>
+            <p class="author-signature">إعداد الدكتور بوراوي ساعد، عضو مخبر البحث في اقتصاد المؤسسة والتسيير التطبيقي، فرقة الدراسات السياحية، جامعة باتنة 1</p>
+          </div>
+        </div>
+        <a href="#hero" class="btn btn-primary" style="text-decoration:none;">
+          <i data-lucide="arrow-up" style="width:16px;height:16px;" aria-hidden="true"></i>
+          العودة إلى الأعلى
+        </a>
+      </div>
+
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:var(--space-sm); font-size:0.875rem; color:var(--on-surface-variant);">
+        <span>ملف الأثر الاقتصادي لقطاع السفر والسياحة (<bdi dir="ltr">2019–2035</bdi>)</span>
+        <span>منهجية <bdi dir="ltr">TSA:RMF 2008 · WTTC · UN Tourism · World Bank · OECD</bdi></span>
+      </div>
+    </footer>
+
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    /* =========================================================================
+       DATA & TOKENS (all strings in backticks, no trailing commas)
+       ========================================================================= */
+    function getToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    const TOKENS = {
+      data1: getToken('--data-1'),
+      data2: getToken('--data-2'),
+      data3: getToken('--data-3'),
+      data4: getToken('--data-4'),
+      context: getToken('--data-context'),
+      surfaceLow: getToken('--surface-container-low'),
+      outlineVariant: getToken('--outline-variant'),
+      onSurface: getToken('--on-surface'),
+      onSurfaceVariant: getToken('--on-surface-variant'),
+      fontBody: getToken('--font-body')
+    };
+
+    if (typeof Chart !== 'undefined') {
+      Chart.defaults.font.family = TOKENS.fontBody;
+      Chart.defaults.color = TOKENS.onSurfaceVariant;
+    }
+
+    /* Multiplier Channel Descriptions */
+    const MULTIPLIER_CHANNELS = {
+      direct: {
+        title: `الأثر المباشر: 3,059.3 مليار دولار (2.8% من الناتج العالمي)`,
+        desc: `يعكس القيمة المضافة للأنشطة التي تتعامل وجهاً لوجه مع السائح، وتشمل الإقامة الفندقية، النقل الجوي والبحري والبري للركاب (باستثناء التنقل اليومي)، وكالات السياحة، والمطاعم والترفيه المدعومة مباشرة بالإنفاق السياحي. يرتفع هذا المكون إلى 4,865.7 مليار دولار (3.5%) بحلول 2034.`
+      },
+      supply: {
+        title: `سلاسل الإمداد غير المباشرة: 36.0% من المساهمة الكلية`,
+        desc: `تمثل المشتريات المحلية للسلع والخدمات التي تنفذها المنشآت السياحية من القطاعات الأخرى؛ مثل شراء الفنادق للمنتجات الغذائية وخدمات النظافة، وشراء شركات الطيران للوقود والتموين، واقتناء وكالات السفر لخدمات تكنولوجيا المعلومات.`
+      },
+      govcap: {
+        title: `الاستثمار الرأسمالي (6.0%) والإنفاق الحكومي الجماعي (7.9%)`,
+        desc: `يشمل الاستثمار الرأسمالي بناء الفنادق الجديدة وشراء الطائرات وتطوير البنية التحتية (1,013.2 مليار دولار في 2023، يرتفع إلى 1,843.7 مليار في 2034). بينما يغطي الإنفاق الحكومي الجماعي خدمات الترويج السياحي، الأمن، الطيران، وإدارة المرافق والنظافة في المنتجعات.`
+      },
+      induced: {
+        title: `الأثر المستحث: 19.1% من المساهمة الكلية`,
+        desc: `ينشأ عندما يقوم العاملون في الأنشطة السياحية المباشرة وفي قطاعات سلاسل الإمداد بإنفاق أجورهم ودخولهم على السلع الاستهلاكية المحلية كالغذاء والسكن والملابس والخدمات التعليمية والصحية، مما يضاعف الدورة الاقتصادية.`
+      }
+    };
+
+    /* 20 Economies 2035 Deficit Data (WTTC & Oxford Economics) */
+    const ECONOMIES_2035 = [
+      { id: `CHN`, name: `الصين`, abs: 16854, pct: 16 },
+      { id: `IND`, name: `الهند`, abs: 10950, pct: 17 },
+      { id: `EU`,  name: `الاتحاد الأوروبي`, abs: 6387, pct: 21 },
+      { id: `JPN`, name: `اليابان`, abs: 2114, pct: 29 },
+      { id: `DEU`, name: `ألمانيا`, abs: 1972, pct: 26 },
+      { id: `USA`, name: `الولايات المتحدة`, abs: 1908, pct: 8 },
+      { id: `BRA`, name: `البرازيل`, abs: 1367, pct: 14 },
+      { id: `MEX`, name: `المكسيك`, abs: 901, pct: 10 },
+      { id: `GBR`, name: `المملكة المتحدة`, abs: 886, pct: 16 },
+      { id: `ESP`, name: `إسبانيا`, abs: 778, pct: 20 },
+      { id: `ITA`, name: `إيطاليا`, abs: 727, pct: 20 },
+      { id: `ZAF`, name: `جنوب أفريقيا`, abs: 583, pct: 23 },
+      { id: `FRA`, name: `فرنسا`, abs: 569, pct: 16 },
+      { id: `SAU`, name: `المملكة العربية السعودية`, abs: 506, pct: 14 },
+      { id: `TUR`, name: `تركيا`, abs: 332, pct: 9 },
+      { id: `GRC`, name: `اليونان`, abs: 290, pct: 27 },
+      { id: `AUS`, name: `أستراليا`, abs: 189, pct: 9 },
+      { id: `CAN`, name: `كندا`, abs: 136, pct: 6 },
+      { id: `POL`, name: `بولندا`, abs: 128, pct: 13 },
+      { id: `ARE`, name: `الإمارات العربية المتحدة`, abs: 25, pct: 2 }
+    ];
+
+    /* 8 Main Tourism Types (IDSC) */
+    const TOURISM_TYPES = [
+      {
+        num: `01 / 08`,
+        icon: `mountain`,
+        title: `سياحة المغامرات`,
+        subtitle: `Adventure Tourism`,
+        desc: `تجمع بين النشاط البدني واستكشاف البيئات الطبيعية غير التقليدية، وتعد من الأسرع نمواً في إنفاق الشباب والسياحة البيئية المستدامة في المناطق الجبلية والصحراوية.`
+      },
+      {
+        num: `02 / 08`,
+        icon: `briefcase`,
+        title: `سياحة الأعمال والمؤتمرات`,
+        subtitle: `Business & MICE`,
+        desc: `تمثل 19.8% من الإنفاق السياحي الداخلي عالمياً (1.3 تريليون دولار في 2023 بنمو +22.4%)، وتتميز بارتفاع متوسط إنفاق الفرد، وتحفيزها لقطاعات الطيران والفنادق والمعارض الدولية (مثل مساهمة سياحة الاجتماعات في مدريد بـ 5.52 مليار يورو).`
+      },
+      {
+        num: `03 / 08`,
+        icon: `landmark`,
+        title: `السياحة الثقافية`,
+        subtitle: `Cultural Tourism`,
+        desc: `ترتكز على المواقع التراثية والمتاحف والفنون والتقاليد المحلية، وهي المحرك الرئيسي للسياحة الحضرية في مدن مثل مراكش وألبانيا، وتدمج الحرفيين والمجتمعات المحلية في سلاسل القيمة.`
+      },
+      {
+        num: `04 / 08`,
+        icon: `sparkles`,
+        title: `السياحة الدينية`,
+        subtitle: `Religious Tourism`,
+        desc: `توفر طلباً مستقراً وعالي الكثافة على مدار العام؛ كما برز في تصدر المملكة العربية السعودية للمركز الخامس عالمياً في الوافدين الدوليين مدعومة بالحجاج والمعتمرين.`
+      },
+      {
+        num: `05 / 08`,
+        icon: `rocket`,
+        title: `سياحة الفضاء`,
+        subtitle: `Space Tourism`,
+        desc: `أحد أحدث أنماط السياحة عالية القيمة المضافة والابتكار التكنولوجي، وتستقطب استثمارات رأسمالية وتقنية متقدمة في قطاع النقل الفضائي التجاري.`
+      },
+      {
+        num: `06 / 08`,
+        icon: `trophy`,
+        title: `السياحة الرياضية`,
+        subtitle: `Sports Tourism`,
+        desc: `تعتمد على استضافة البطولات والفعاليات الرياضية الكبرى التي تعزز البنية التحتية للمدن وتضاعف إشغال الفنادق والترويج الدولي للوجهة (مثل النموذج القطري والخليجي).`
+      },
+      {
+        num: `07 / 08`,
+        icon: `trees`,
+        title: `سياحة الحياة البرية`,
+        subtitle: `Wildlife Tourism`,
+        desc: `تربط النمو الاقتصادي بحفظ التنوع البيولوجي والمحميات الطبيعية، مما يحقق عوائد مستدامة للمجتمعات الريفية والمحميات (كما في مشاريع تنزانيا وزنجبار).`
+      },
+      {
+        num: `08 / 08`,
+        icon: `heart-pulse`,
+        title: `السياحة الصحية أو العلاجية`,
+        subtitle: `Health & Medical Tourism`,
+        desc: `تمتد من العلاج الطبي المتخصص إلى السياحة الاستشفائية والعافية، وتطيل متوسط مدة إقامة السائح وترفع إنفاقه عبر التكامل مع القطاع الصحي.`
+      }
+    ];
+
+    /* Arab Country Spotlights */
+    const COUNTRY_DATA = {
+      egypt: {
+        name: `مصر: مسار قياسي في الإيرادات ومساهمة الناتج المحلي`,
+        summary: `ارتفعت مساهمة قطاع السياحة في الناتج المحلي الإجمالي المصري (بتكلفة عوامل الإنتاج بالأسعار الجارية) إلى 3.7% في عام 2024/2025، وهو أعلى مستوى خلال عقد، بينما قفزت الإيرادات السياحية بنسبة 56.1% مقارنة بعام 2021/2022 لتسجل مستوى قياسياً عند 16.7 مليار دولار وفق بيانات البنك المركزي.`,
+        metrics: [
+          { label: `الترتيب في مؤشر التنافسية (WEF 2024)`, value: `61 / 119 عالمياً (السادس إقليمياً)` },
+          { label: `نسبة رضا الزوار الفندقي (GRI Q1 2024)`, value: `85.1% (تحسن +1.1% سنوياً)` },
+          { label: `آفاق فيتش سوليوشنز (سبتمبر 2025)`, value: `استمرار صعود الوافدين حتى 2029` }
+        ],
+        chartType: `line`,
+        labels: [`2015/16`, `2018/19`, `2020/21`, `2021/22`, `2022/23`, `2023/24`, `2024/25`],
+        datasetLabel: `الإيرادات السياحية (مليار دولار) — نقاط رئيسية موثقة`,
+        values: [3.8, 12.6, 4.9, 10.7, null, null, 16.7],
+        secondaryLabel: `حصة السياحة من الناتج المحلي (%)`,
+        secondaryValues: [null, null, null, 2.4, 3.1, 3.4, 3.7]
+      },
+      ksa: {
+        name: `المملكة العربية السعودية: الخامس عالمياً في الوافدين الدوليين`,
+        summary: `سجلت المملكة زيادة بنسبة +156% في أعداد السياح الوافدين في 2023 مقارنة بعام 2019 (والمركز الخامس عالمياً)، ونمواً بـ +119% في العائدات، مدعومة بالحجاج والاستثمار في التسويق السياحي وتنويع الاقتصاد وتطوير الكوادر.`,
+        metrics: [
+          { label: `إجمالي السياح (النصف الأول 2023)`, value: `53.6 مليون (14.6M وافد + 39M محلي)` },
+          { label: `الإنفاق السياحي (النصف الأول 2023)`, value: `150 مليار ريال (86.9B وافد + 63.1B محلي)` },
+          { label: `تمكين الكوادر (WTTC)`, value: `46% حصة المرأة و649 ألف فرصة تدريبية` }
+        ],
+        chartType: `bar`,
+        labels: [`نمو الوافدين مقابل 2019`, `نمو العائدات مقابل 2019`, `حصة المرأة في القوى العاملة`, `فجوة العمالة 2035`],
+        datasetLabel: `المؤشرات النسبية للمملكة (%)`,
+        values: [156, 119, 46, -14],
+        secondaryLabel: null,
+        secondaryValues: null
+      },
+      uae: {
+        name: `الإمارات العربية المتحدة: رابع أكبر متلقٍ عالمي للاستثمار السياحي`,
+        summary: `استقطبت الإمارات 120 مشروعاً للاستثمار الأجنبي المباشر في السياحة خلال (2019–2023) بما يعادل 6.2% من المشاريع العالمية، وبقيمة رأسمالية تبلغ 4.7 مليارات دولار وفرت 11.6 ألف فرصة عمل، وبمعدل نمو سنوي مركب 19.5% في حصتها الإقليمية.`,
+        metrics: [
+          { label: `نمو عائدات السياحة الدولية (2023 مقابل 2019)`, value: `+69%` },
+          { label: `الاستثمار الأجنبي المباشر (2019–2023)`, value: `120 مشروعاً · 4.7 مليار $` },
+          { label: `جاهزية سوق العمل 2035 (WTTC)`, value: `أقل عجز نسبي عالمياً (-2% فقط)` }
+        ],
+        chartType: `bar`,
+        labels: [`الولايات المتحدة`, `المملكة المتحدة`, `ألمانيا`, `الإمارات العربية المتحدة`],
+        datasetLabel: `كبار المستقبلين لمشاريع الاستثمار الأجنبي السياحي (2019–2023)`,
+        values: [150, 135, 122, 120],
+        secondaryLabel: null,
+        secondaryValues: null
+      },
+      qatar: {
+        name: `دولة قطر: المرتبة الأولى عالمياً في نمو السياح الوافدين`,
+        summary: `تصدرت قطر قائمة الوجهات الأفضل أداءً في جميع أنحاء العالم خلال الأشهر التسعة الأولى من عام 2023 وفق منظمة السياحة العالمية، محققة نمواً بنسبة +91% في أعداد السياح الدوليين مقارنة بمستويات ما قبل الجائحة.`,
+        metrics: [
+          { label: `التصنيف العالمي للأداء (9 أشهر 2023)`, value: `المرتبة الأولى عالمياً (+91% وافدون)` },
+          { label: `نمو العائدات السياحية (2023 مقابل 2019)`, value: `+63%` },
+          { label: `موقعها في موجة الشرق الأوسط`, value: `نموذج استضافة الفعاليات الكبرى والبنية الحديثة` }
+        ],
+        chartType: `bar`,
+        labels: [`الكويت (عائدات)`, `السعودية (عائدات)`, `قطر (وافدون 9M)`, `الإمارات (عائدات)`, `قطر (عائدات)`],
+        datasetLabel: `أعلى معدلات النمو العربي مقابل 2019 (%)`,
+        values: [151, 119, 91, 69, 63],
+        secondaryLabel: null,
+        secondaryValues: null
+      }
+    };
+
+    /* Chart Instances */
+    let trajectoryChartInst = null;
+    let multiplierChartInst = null;
+    let workforceChartInst = null;
+    let regionalChartInst = null;
+    let countryChartInst = null;
+
+    /* State Object for Persistence */
+    const appState = {
+      trajMode: `gdp`,
+      multChannel: `direct`,
+      workforceView: `abs`,
+      activeTypeIdx: 1,
+      activeCountry: `egypt`,
+      calcSpend: 500,
+      calcForeign: 24.7,
+      calcRegime: `3.24`,
+      wfEconomy: `EU`,
+      wfAi: 15,
+      wfTrain: 20,
+      wfRet: 15
+    };
+
+    /* =========================================================================
+       PERSISTENCE HELPERS (notebookAppApi)
+       ========================================================================= */
+    async function saveAppState() {
+      const statusEl = document.getElementById('calc-save-status');
+      if (statusEl) {
+        statusEl.textContent = `تم حفظ المعطيات تلقائياً`;
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (e) {
+          /* Silently ignore in non-hosted previews */
+        }
+      }
+    }
+
+    async function loadAppState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            Object.assign(appState, saved);
+          }
+        } catch (e) {
+          /* Fallback to default appState */
+        }
+      }
+    }
+
+    /* =========================================================================
+       CHART 1: GLOBAL TRAJECTORY (2019 - 2035)
+       ========================================================================= */
+    function renderTrajectoryChart() {
+      const canvas = document.getElementById('trajectoryChart');
+      if (!canvas || typeof Chart === 'undefined') return;
+      if (trajectoryChartInst) trajectoryChartInst.destroy();
+
+      const isGdp = appState.trajMode === 'gdp';
+      const labels = [`2019 (ما قبل الجائحة)`, `2020 (ذروة الصدمة)`, `2023 (التعافي)`, `2024 (الأداء الحالي)`, `2034 (توقعات)`, `2035 (أفق 2035)`];
+      const values = isGdp ? [10.4, 5.4, 9.9, 10.9, 16.0, 16.5] : [334, 264.5, 330, 357, 449, 461.6];
+      const pctLabels = isGdp ? [`10.4%`, `~5.3%`, `9.1%`, `10.0%`, `11.4%`, `11.5%`] : [`10.5%`, `8.4%`, `10.0%`, `10.4%`, `12.2%`, `ثالث أكبر محرك`];
+
+      trajectoryChartInst = new Chart(canvas.getContext('2d'), {
+        type: 'bar',
+        data: {
+          labels: labels,
+          datasets: [{
+            label: isGdp ? `المساهمة الكلية (تريليون دولار)` : `الوظائف المدعومة (مليون وظيفة)`,
+            data: values,
+            backgroundColor: [
+              TOKENS.context,
+              TOKENS.data4,
+              TOKENS.data1,
+              TOKENS.data1,
+              TOKENS.data2,
+              TOKENS.data3
+            ],
+            borderRadius: 4,
+            barPercentage: 0.62
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: function(ctx) {
+                  const unit = isGdp ? `تريليون دولار` : `مليون وظيفة`;
+                  return `${ctx.parsed.y} ${unit} (${pctLabels[ctx.dataIndex]} عالمياً)`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: { grid: { display: false } },
+            y: {
+              beginAtZero: true,
+              grid: { color: TOKENS.outlineVariant },
+              title: {
+                display: true,
+                text: isGdp ? `تريليون دولار أمريكي` : `مليون وظيفة`
+              }
+            }
+          }
+        }
+      });
+    }
+
+    function setTrajectoryMode(mode) {
+      appState.trajMode = mode;
+      const btnGdp = document.getElementById('btn-traj-gdp');
+      const btnJobs = document.getElementById('btn-traj-jobs');
+      if (btnGdp) btnGdp.classList.toggle('active', mode === 'gdp');
+      if (btnJobs) btnJobs.classList.toggle('active', mode === 'jobs');
+      renderTrajectoryChart();
+      saveAppState();
+    }
+
+    /* =========================================================================
+       CHART 2: GDP MULTIPLIER BREAKDOWN
+       ========================================================================= */
+    function renderMultiplierChart() {
+      const canvas = document.getElementById('multiplierChart');
+      if (!canvas || typeof Chart === 'undefined') return;
+      if (multiplierChartInst) multiplierChartInst.destroy();
+
+      multiplierChartInst = new Chart(canvas.getContext('2d'), {
+        type: 'doughnut',
+        data: {
+          labels: [
+            `الأثر المباشر (30.9%)`,
+            `سلاسل الإمداد غير المباشرة (36.0%)`,
+            `الاستثمار والإنفاق الحكومي (13.9%)`,
+            `الأثر المستحث (19.1%)`
+          ],
+          datasets: [{
+            data: [30.9, 36.0, 13.9, 19.1],
+            backgroundColor: [TOKENS.data1, TOKENS.data2, TOKENS.data3, TOKENS.data4],
+            borderWidth: 2,
+            borderColor: TOKENS.surfaceLow
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '58%',
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: { boxWidth: 12, padding: 14 }
+            }
+          }
+        }
+      });
+    }
+
+    function selectMultiplierChannel(key) {
+      appState.multChannel = key;
+      const keys = ['direct', 'supply', 'govcap', 'induced'];
+      keys.forEach(function(k) {
+        const el = document.getElementById(`ch-${k}`);
+        if (el) el.classList.toggle('active', k === key);
+      });
+      const info = MULTIPLIER_CHANNELS[key];
+      const titleEl = document.getElementById('channel-detail-title');
+      const descEl = document.getElementById('channel-detail-desc');
+      if (info && titleEl && descEl) {
+        titleEl.textContent = info.title;
+        descEl.textContent = info.desc;
+      }
+      saveAppState();
+    }
+
+    /* =========================================================================
+       CHART 3: 2035 WORKFORCE SHORTFALL (20 ECONOMIES)
+       ========================================================================= */
+    function renderWorkforceChart() {
+      const canvas = document.getElementById('workforceChart');
+      if (!canvas || typeof Chart === 'undefined') return;
+      if (workforceChartInst) workforceChartInst.destroy();
+
+      const isAbs = appState.workforceView === 'abs';
+      const sorted = ECONOMIES_2035.slice().sort(function(a, b) {
+        return isAbs ? (b.abs - a.abs) : (b.pct - a.pct);
+      });
+
+      workforceChartInst = new Chart(canvas.getContext('2d'), {
+        type: 'bar',
+        data: {
+          labels: sorted.map(function(d) { return d.name; }),
+          datasets: [{
+            label: isAbs ? `العجز الوظيفي (ألف عامل)` : `نسبة العجز من الطلب (%)`,
+            data: sorted.map(function(d) { return isAbs ? d.abs : d.pct; }),
+            backgroundColor: sorted.map(function(d) {
+              if (d.id === 'SAU' || d.id === 'ARE') return TOKENS.data2;
+              return isAbs ? (d.abs >= 1900 ? TOKENS.data4 : TOKENS.data1) : (d.pct >= 20 ? TOKENS.data4 : TOKENS.data1);
+            }),
+            borderRadius: 3
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: function(ctx) {
+                  const item = sorted[ctx.dataIndex];
+                  return `العجز: ${item.abs.toLocaleString('en-US')} ألف عامل (-${item.pct}% من الطلب)`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              beginAtZero: true,
+              grid: { color: TOKENS.outlineVariant },
+              title: {
+                display: true,
+                text: isAbs ? `العجز المتوقع (بالآلاف)` : `نسبة العجز من الطلب غير المقيد (%)`
+              }
+            },
+            y: {
+              grid: { display: false }
+            }
+          }
+        }
+      });
+    }
+
+    function setWorkforceView(view) {
+      appState.workforceView = view;
+      const btnAbs = document.getElementById('btn-gap-abs');
+      const btnPct = document.getElementById('btn-gap-pct');
+      if (btnAbs) btnAbs.classList.toggle('active', view === 'abs');
+      if (btnPct) btnPct.classList.toggle('active', view === 'pct');
+      renderWorkforceChart();
+      saveAppState();
+    }
+
+    /* =========================================================================
+       8 TYPES OF TOURISM GRID
+       ========================================================================= */
+    function renderTourismTypesGrid() {
+      const grid = document.getElementById('tourism-types-grid');
+      if (!grid) return;
+
+      grid.innerHTML = TOURISM_TYPES.map(function(t, idx) {
+        const isActive = idx === appState.activeTypeIdx ? 'active' : '';
+        return `
+          <button type="button" class="type-card ${isActive}" id="type-card-${idx}" onclick="selectTourismType(${idx})">
+            <div class="type-card-head">
+              <span class="index-num" dir="ltr">0${idx + 1}</span>
+              <span class="type-icon" aria-hidden="true"><i data-lucide="${t.icon}" style="width:18px;height:18px;"></i></span>
+            </div>
+            <strong style="font-size:1.05rem; color:var(--on-surface);">${t.title}</strong>
+            <span class="muted-caption" dir="ltr" style="font-size:0.8rem;">${t.subtitle}</span>
+          </button>
+        `;
+      }).join('');
+
+      if (typeof lucide !== 'undefined') {
+        lucide.createIcons();
+      }
+      updateTourismTypeSpotlight();
+    }
+
+    function selectTourismType(idx) {
+      appState.activeTypeIdx = idx;
+      for (let i = 0; i < TOURISM_TYPES.length; i++) {
+        const card = document.getElementById(`type-card-${i}`);
+        if (card) card.classList.toggle('active', i === idx);
+      }
+      updateTourismTypeSpotlight();
+      saveAppState();
+    }
+
+    function updateTourismTypeSpotlight() {
+      const item = TOURISM_TYPES[appState.activeTypeIdx] || TOURISM_TYPES[1];
+      const badgeEl = document.getElementById('type-spotlight-badge');
+      const tagEl = document.getElementById('type-spotlight-tag');
+      const titleEl = document.getElementById('type-spotlight-title');
+      const descEl = document.getElementById('type-spotlight-desc');
+      if (badgeEl) badgeEl.textContent = item.title;
+      if (tagEl) tagEl.textContent = `النمط ${item.num}`;
+      if (titleEl) titleEl.textContent = `${item.title} (${item.subtitle})`;
+      if (descEl) descEl.textContent = item.desc;
+    }
+
+    /* =========================================================================
+       CHART 4: REGIONAL RECOVERY CHART
+       ========================================================================= */
+    function renderRegionalChart() {
+      const canvas = document.getElementById('regionalChart');
+      if (!canvas || typeof Chart === 'undefined') return;
+      if (regionalChartInst) regionalChartInst.destroy();
+
+      regionalChartInst = new Chart(canvas.getContext('2d'), {
+        type: 'bar',
+        data: {
+          labels: [`الشرق الأوسط`, `أوروبا`, `الأمريكتان`, `أفريقيا`, `آسيا والمحيط الهادئ`],
+          datasets: [{
+            label: `نسبة التغير في العائدات (2023 مقابل 2019 %)`,
+            data: [45, 6, -1, -6, -22],
+            backgroundColor: [TOKENS.data2, TOKENS.data1, TOKENS.context, TOKENS.context, TOKENS.data4],
+            borderRadius: 4
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: function(ctx) {
+                  const totals = [`137 مليار $`, `663 مليار $`, `347 مليار $`, `38 مليار $`, `347 مليار $`];
+                  const val = ctx.parsed.y;
+                  const sign = val > 0 ? '+' : '';
+                  return `${sign}${val}% مقارنة بـ 2019 (إجمالي العائدات: ${totals[ctx.dataIndex]})`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: { grid: { display: false } },
+            y: {
+              grid: { color: TOKENS.outlineVariant },
+              title: { display: true, text: `التغير الحقيقي مقابل 2019 (%)` }
+            }
+          }
+        }
+      });
+    }
+
+    /* =========================================================================
+       CHART 5: ARAB COUNTRY SPOTLIGHT
+       ========================================================================= */
+    function selectCountry(countryKey) {
+      appState.activeCountry = countryKey;
+      const keys = ['egypt', 'ksa', 'uae', 'qatar'];
+      keys.forEach(function(k) {
+        const btn = document.getElementById(`tab-${k}`);
+        if (btn) btn.classList.toggle('active', k === countryKey);
+      });
+      renderCountrySpotlight();
+      saveAppState();
+    }
+
+    function renderCountrySpotlight() {
+      const data = COUNTRY_DATA[appState.activeCountry] || COUNTRY_DATA.egypt;
+      const panel = document.getElementById('country-detail-panel');
+      if (panel) {
+        const metricsHtml = data.metrics.map(function(m) {
+          return `
+            <div class="mini-stat" style="margin-bottom:var(--space-sm);">
+              <div class="kpi-label">${m.label}</div>
+              <div style="font-weight:700; color:var(--on-surface); margin-top:var(--space-xs);">${m.value}</div>
+            </div>
+          `;
+        }).join('');
+        panel.innerHTML = `
+          <h4 class="card-title" style="color:var(--secondary);">${data.name}</h4>
+          <p class="prose" style="font-size:0.95rem;">${data.summary}</p>
+          <div style="display:grid; gap:var(--space-xs);">${metricsHtml}</div>
+        `;
+      }
+
+      const canvas = document.getElementById('countryChart');
+      if (!canvas || typeof Chart === 'undefined') return;
+      if (countryChartInst) countryChartInst.destroy();
+
+      const datasets = [{
+        label: data.datasetLabel,
+        data: data.values,
+        backgroundColor: TOKENS.data1,
+        borderColor: TOKENS.data1,
+        borderWidth: 2,
+        tension: 0.25,
+        spanGaps: true,
+        yAxisID: 'y'
+      }];
+
+      const scales = {
+        x: { grid: { display: false } },
+        y: {
+          beginAtZero: true,
+          grid: { color: TOKENS.outlineVariant },
+          position: 'left'
+        }
+      };
+
+      if (data.secondaryValues) {
+        datasets.push({
+          label: data.secondaryLabel,
+          data: data.secondaryValues,
+          backgroundColor: TOKENS.data2,
+          borderColor: TOKENS.data2,
+          borderWidth: 2,
+          tension: 0.25,
+          spanGaps: true,
+          yAxisID: 'y1'
+        });
+        scales.y1 = {
+          beginAtZero: true,
+          max: 5,
+          position: 'right',
+          grid: { display: false },
+          title: { display: true, text: `% من الناتج المحلي` }
+        };
+      }
+
+      countryChartInst = new Chart(canvas.getContext('2d'), {
+        type: data.chartType,
+        data: { labels: data.labels, datasets: datasets },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'bottom', labels: { boxWidth: 12 } }
+          },
+          scales: scales
+        }
+      });
+    }
+
+    /* =========================================================================
+       CALCULATOR 1: GDP & JOBS MULTIPLIER
+       ========================================================================= */
+    function syncSpendFromSlider(val) {
+      const num = parseFloat(val) || 10;
+      appState.calcSpend = num;
+      const inputEl = document.getElementById('input-direct-spend');
+      if (inputEl) inputEl.value = num;
+      updateMultiplierCalc();
+    }
+
+    function syncSpendFromInput(val) {
+      let num = parseFloat(val);
+      if (isNaN(num) || num < 10) num = 10;
+      if (num > 50000) num = 50000;
+      appState.calcSpend = num;
+      const sliderEl = document.getElementById('slider-direct-spend');
+      if (sliderEl) sliderEl.value = Math.min(num, 20000);
+      updateMultiplierCalc();
+    }
+
+    function syncForeignFromSlider(val) {
+      const num = parseFloat(val) || 5;
+      appState.calcForeign = num;
+      const inputEl = document.getElementById('input-foreign-share');
+      if (inputEl) inputEl.value = num;
+      updateMultiplierCalc();
+    }
+
+    function syncForeignFromInput(val) {
+      let num = parseFloat(val);
+      if (isNaN(num) || num < 5) num = 5;
+      if (num > 95) num = 95;
+      appState.calcForeign = num;
+      const sliderEl = document.getElementById('slider-foreign-share');
+      if (sliderEl) sliderEl.value = num;
+      updateMultiplierCalc();
+    }
+
+    function applyMultPreset(spend, foreignPct, regime) {
+      appState.calcSpend = spend;
+      appState.calcForeign = foreignPct;
+      appState.calcRegime = String(regime);
+
+      const sSpend = document.getElementById('slider-direct-spend');
+      const iSpend = document.getElementById('input-direct-spend');
+      const sFor = document.getElementById('slider-foreign-share');
+      const iFor = document.getElementById('input-foreign-share');
+      const sel = document.getElementById('select-multiplier-regime');
+
+      if (sSpend) sSpend.value = Math.min(spend, 20000);
+      if (iSpend) iSpend.value = spend;
+      if (sFor) sFor.value = foreignPct;
+      if (iFor) iFor.value = foreignPct;
+      if (sel) sel.value = String(regime);
+
+      updateMultiplierCalc();
+    }
+
+    function updateMultiplierCalc() {
+      const selEl = document.getElementById('select-multiplier-regime');
+      const regime = selEl ? parseFloat(selEl.value) : 3.24;
+      appState.calcRegime = String(regime);
+
+      const direct = appState.calcSpend;
+      const foreignPct = appState.calcForeign;
+      const totalGdp = direct * regime;
+      const indirectAndInduced = totalGdp - direct;
+      const fxRevenue = direct * (foreignPct / 100);
+      /* Benchmark WTTC 2023: 329.6M jobs / $9,899.3B total GDP = ~33.295 jobs per $1M */
+      const totalJobs = Math.round(totalGdp * 33.295);
+
+      const directPct = (1 / regime) * 100;
+      const remPct = 100 - directPct;
+      /* Split remaining according to WTTC proportions: Supply 36/69.1, GovCap 13.9/69.1, Induced 19.1/69.1 */
+      const supplyPct = remPct * (36.0 / 69.0);
+      const govcapPct = remPct * (13.9 / 69.0);
+      const inducedPct = remPct * (19.1 / 69.0);
+
+      const setEl = function(id, text) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = text;
+      };
+
+      const formatMoney = function(m) {
+        if (m >= 1000) return `$${(m / 1000).toFixed(2)}B`;
+        return `$${Math.round(m).toLocaleString('en-US')}M`;
+      };
+
+      setEl('label-spend-readout', formatMoney(direct));
+      setEl('label-foreign-readout', `${foreignPct.toFixed(1)}%`);
+      setEl('calc-mult-ratio', `${regime.toFixed(2)}x`);
+      setEl('res-total-gdp', formatMoney(totalGdp));
+      setEl('res-indirect-gdp', formatMoney(indirectAndInduced));
+      setEl('res-total-jobs', totalJobs.toLocaleString('en-US'));
+      setEl('res-foreign-fx', formatMoney(fxRevenue));
+
+      const segD = document.getElementById('seg-c-direct');
+      const segS = document.getElementById('seg-c-supply');
+      const segG = document.getElementById('seg-c-govcap');
+      const segI = document.getElementById('seg-c-induced');
+      if (segD) segD.style.width = `${directPct.toFixed(1)}%`;
+      if (segS) segS.style.width = `${supplyPct.toFixed(1)}%`;
+      if (segG) segG.style.width = `${govcapPct.toFixed(1)}%`;
+      if (segI) segI.style.width = `${inducedPct.toFixed(1)}%`;
+
+      saveAppState();
+    }
+
+    /* =========================================================================
+       CALCULATOR 2: 2035 WORKFORCE GAP SIMULATOR
+       ========================================================================= */
+    function populateEconomiesSelect() {
+      const sel = document.getElementById('select-economy-2035');
+      if (!sel) return;
+      sel.innerHTML = ECONOMIES_2035.map(function(e) {
+        const selected = e.id === appState.wfEconomy ? 'selected' : '';
+        return `<option value="${e.id}" ${selected}>${e.name} — عجز ${e.abs.toLocaleString('en-US')} ألف (-${e.pct}%)</option>`;
+      }).join('');
+    }
+
+    function syncAiFromSlider(val) {
+      const num = parseInt(val, 10) || 0;
+      appState.wfAi = num;
+      const el = document.getElementById('input-ai-mitigation');
+      if (el) el.value = num;
+      updateWorkforceCalc();
+    }
+    function syncAiFromInput(val) {
+      let num = parseInt(val, 10);
+      if (isNaN(num) || num < 0) num = 0;
+      if (num > 40) num = 40;
+      appState.wfAi = num;
+      const el = document.getElementById('slider-ai-mitigation');
+      if (el) el.value = num;
+      updateWorkforceCalc();
+    }
+
+    function syncTrainFromSlider(val) {
+      const num = parseInt(val, 10) || 0;
+      appState.wfTrain = num;
+      const el = document.getElementById('input-train-mitigation');
+      if (el) el.value = num;
+      updateWorkforceCalc();
+    }
+    function syncTrainFromInput(val) {
+      let num = parseInt(val, 10);
+      if (isNaN(num) || num < 0) num = 0;
+      if (num > 45) num = 45;
+      appState.wfTrain = num;
+      const el = document.getElementById('slider-train-mitigation');
+      if (el) el.value = num;
+      updateWorkforceCalc();
+    }
+
+    function syncRetFromSlider(val) {
+      const num = parseInt(val, 10) || 0;
+      appState.wfRet = num;
+      const el = document.getElementById('input-retention-mitigation');
+      if (el) el.value = num;
+      updateWorkforceCalc();
+    }
+    function syncRetFromInput(val) {
+      let num = parseInt(val, 10);
+      if (isNaN(num) || num < 0) num = 0;
+      if (num > 40) num = 40;
+      appState.wfRet = num;
+      const el = document.getElementById('slider-retention-mitigation');
+      if (el) el.value = num;
+      updateWorkforceCalc();
+    }
+
+    function updateWorkforceCalc() {
+      const sel = document.getElementById('select-economy-2035');
+      if (sel) appState.wfEconomy = sel.value;
+
+      const econ = ECONOMIES_2035.find(function(e) { return e.id === appState.wfEconomy; }) || ECONOMIES_2035[2];
+      const totalMitigationPct = Math.min(90, appState.wfAi + appState.wfTrain + appState.wfRet);
+      const mitigated = Math.round(econ.abs * (totalMitigationPct / 100));
+      const netDeficit = Math.max(0, econ.abs - mitigated);
+      const lowSkillNet = Math.round(netDeficit * 0.47);
+
+      const setEl = function(id, text) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = text;
+      };
+
+      setEl('label-ai-readout', `${appState.wfAi}%`);
+      setEl('label-train-readout', `${appState.wfTrain}%`);
+      setEl('label-ret-readout', `${appState.wfRet}%`);
+      setEl('res-base-deficit', `${econ.abs.toLocaleString('en-US')}k (-${econ.pct}%)`);
+      setEl('res-mitigated-jobs', `+${mitigated.toLocaleString('en-US')}k`);
+      setEl('res-net-deficit', `${netDeficit.toLocaleString('en-US')}k`);
+      setEl('res-low-skill-gap', `${lowSkillNet.toLocaleString('en-US')}k`);
+
+      saveAppState();
+    }
+
+    function resetCalculators(btn) {
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `انقر مجدداً لتأكيد الإعادة`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.textContent = `إعادة ضبط الحاسبات`;
+      }
+      applyMultPreset(500, 24.7, 3.24);
+      appState.wfEconomy = `EU`;
+      appState.wfAi = 15;
+      appState.wfTrain = 20;
+      appState.wfRet = 15;
+
+      populateEconomiesSelect();
+      const sAi = document.getElementById('slider-ai-mitigation');
+      const iAi = document.getElementById('input-ai-mitigation');
+      const sTr = document.getElementById('slider-train-mitigation');
+      const iTr = document.getElementById('input-train-mitigation');
+      const sRt = document.getElementById('slider-retention-mitigation');
+      const iRt = document.getElementById('input-retention-mitigation');
+      if (sAi) sAi.value = 15;
+      if (iAi) iAi.value = 15;
+      if (sTr) sTr.value = 20;
+      if (iTr) iTr.value = 20;
+      if (sRt) sRt.value = 15;
+      if (iRt) iRt.value = 15;
+
+      updateWorkforceCalc();
+      const statusEl = document.getElementById('calc-save-status');
+      if (statusEl) statusEl.textContent = `تمت إعادة الضبط إلى المعايير المرجعية`;
+    }
+
+    /* =========================================================================
+       FAQ ACCORDION & SCROLL REVEAL
+       ========================================================================= */
+    function toggleFaq(btn) {
+      if (!btn || !btn.parentElement) return;
+      const item = btn.parentElement;
+      const isOpen = item.classList.contains('open');
+      item.classList.toggle('open', !isOpen);
+      btn.setAttribute('aria-expanded', String(!isOpen));
+    }
+
+    function setupRevealObserver() {
+      const sections = document.querySelectorAll('.reveal-section');
+      if (!('IntersectionObserver' in window)) {
+        sections.forEach(function(s) { s.classList.add('is-visible'); });
+        return;
+      }
+      const obs = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      sections.forEach(function(s) { obs.observe(s); });
+    }
+
+    /* =========================================================================
+       INITIALIZATION
+       ========================================================================= */
+    function restoreInputsFromState() {
+      const sSpend = document.getElementById('slider-direct-spend');
+      const iSpend = document.getElementById('input-direct-spend');
+      const sFor = document.getElementById('slider-foreign-share');
+      const iFor = document.getElementById('input-foreign-share');
+      const selReg = document.getElementById('select-multiplier-regime');
+      if (sSpend) sSpend.value = Math.min(appState.calcSpend, 20000);
+      if (iSpend) iSpend.value = appState.calcSpend;
+      if (sFor) sFor.value = appState.calcForeign;
+      if (iFor) iFor.value = appState.calcForeign;
+      if (selReg) selReg.value = appState.calcRegime;
+
+      const sAi = document.getElementById('slider-ai-mitigation');
+      const iAi = document.getElementById('input-ai-mitigation');
+      const sTr = document.getElementById('slider-train-mitigation');
+      const iTr = document.getElementById('input-train-mitigation');
+      const sRt = document.getElementById('slider-retention-mitigation');
+      const iRt = document.getElementById('input-retention-mitigation');
+      if (sAi) sAi.value = appState.wfAi;
+      if (iAi) iAi.value = appState.wfAi;
+      if (sTr) sTr.value = appState.wfTrain;
+      if (iTr) iTr.value = appState.wfTrain;
+      if (sRt) sRt.value = appState.wfRet;
+      if (iRt) iRt.value = appState.wfRet;
+    }
+
+    document.addEventListener('DOMContentLoaded', async function() {
+      await loadAppState();
+      restoreInputsFromState();
+      populateEconomiesSelect();
+
+      setTrajectoryMode(appState.trajMode);
+      renderMultiplierChart();
+      selectMultiplierChannel(appState.multChannel);
+      setWorkforceView(appState.workforceView);
+      renderTourismTypesGrid();
+      renderRegionalChart();
+      selectCountry(appState.activeCountry);
+      updateMultiplierCalc();
+      updateWorkforceCalc();
+      setupRevealObserver();
+
+      if (typeof lucide !== 'undefined') {
+        lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    });
+  </script>
+</body>
+</html>
